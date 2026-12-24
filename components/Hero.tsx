@@ -91,11 +91,6 @@ export function Hero() {
           <span className="block overflow-hidden">
             <WordReveal text="Baani" delay={0.4} />
           </span>
-          <span className="-mt-[1vw] block overflow-hidden text-terracotta">
-            <span className="italic">
-              <WordReveal text="preet Kaur" delay={0.55} />
-            </span>
-          </span>
         </h1>
 
         <motion.p

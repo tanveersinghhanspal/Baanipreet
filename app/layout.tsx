@@ -26,7 +26,7 @@ const script = Caveat({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://baanipreetkaur.com"),
+  metadataBase: new URL("https://baanipreet.com"),
   title: {
     default: `${site.name} | Fashion, Travel & Life in Canada`,
     template: `%s | ${site.name}`,
