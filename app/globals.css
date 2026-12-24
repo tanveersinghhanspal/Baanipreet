@@ -1,0 +1,148 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* Warm editorial palette — India ⇄ Canada */
+  --paper: theme('colors.paper');
+  --cream: theme('colors.cream');
+  --cream-2: theme('colors.cream-2');
+  --ink: theme('colors.ink');
+  --ink-2: theme('colors.ink-2');
+  --muted: theme('colors.muted');
+  --terracotta: theme('colors.terracotta');
+  --terracotta-2: theme('colors.terracotta-2');
+  --blush: theme('colors.blush');
+  --ochre: theme('colors.ochre');
+  --sage: theme('colors.sage');
+  --line: rgba(33, 29, 23, 0.12);
+
+  --marquee-duration: 34s;
+  /* --font-display / --font-sans / --font-script are injected by next/font
+     on the <html> element (see app/layout.tsx). */
+}
+
+* {
+  border-color: var(--line);
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+body {
+  background-color: var(--cream);
+  color: var(--ink);
+  font-family: var(--font-sans, system-ui, sans-serif);
+  /* `clip` prevents horizontal scroll WITHOUT making <body> a scroll
+     container — critical so Framer Motion's window-based useScroll keeps
+     tracking (otherwise all scroll-driven motion silently stops updating). */
+  overflow-x: clip;
+}
+
+::selection {
+  background-color: var(--terracotta);
+  color: #fff;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-track {
+  background: var(--cream);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--blush);
+  border-radius: 999px;
+  border: 3px solid var(--cream);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--terracotta);
+}
+
+@layer components {
+  .shell {
+    @apply mx-auto w-full max-w-shell px-6 sm:px-8 lg:px-12;
+  }
+
+  .eyebrow {
+    @apply inline-flex items-center gap-2 font-sans text-[0.7rem] font-semibold uppercase tracking-eyebrow text-terracotta;
+  }
+
+  .display-hero {
+    font-family: var(--font-display, Georgia, serif);
+    font-weight: 300;
+    line-height: 0.9;
+    letter-spacing: -0.03em;
+    font-optical-sizing: auto;
+  }
+
+  .display-heading {
+    font-family: var(--font-display, Georgia, serif);
+    font-weight: 400;
+    line-height: 0.98;
+    letter-spacing: -0.02em;
+  }
+
+  .link-underline {
+    background-image: linear-gradient(var(--terracotta), var(--terracotta));
+    background-size: 0% 1.5px;
+    background-position: 0 100%;
+    background-repeat: no-repeat;
+    transition: background-size 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .link-underline:hover {
+    background-size: 100% 1.5px;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+  .text-pretty {
+    text-wrap: pretty;
+  }
+
+  /* Film grain overlay */
+  .grain::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: 60;
+    pointer-events: none;
+    opacity: 0.05;
+    mix-blend-mode: multiply;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  .mask-fade-x {
+    -webkit-mask-image: linear-gradient(
+      to right,
+      transparent,
+      #000 8%,
+      #000 92%,
+      transparent
+    );
+    mask-image: linear-gradient(
+      to right,
+      transparent,
+      #000 8%,
+      #000 92%,
+      transparent
+    );
+  }
+
+  .paused {
+    animation-play-state: paused;
+  }
+}

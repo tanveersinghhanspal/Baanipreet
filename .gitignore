@@ -1,0 +1,27 @@
+/node_modules
+/.next
+/out
+/build
+.DS_Store
+*.pem
+npm-debug.log*
+.env*.local
+.vercel
+next-env.d.ts
+
+# private: never publish
+.env
+/removed-photos
+/public/highlights
+
+# original photos and video (the site uses the copies in /public)
+/*.jpg
+/*.jpeg
+/*.png
+/*.mp4
+
+# local tooling and leftovers
+/.claude
+*.tsbuildinfo
+/public/intro/sky-original.jpg
+/public/photos/travel/toronto.jpg
