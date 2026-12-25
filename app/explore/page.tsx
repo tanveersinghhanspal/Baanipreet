@@ -16,6 +16,7 @@ import { getLatestVideos } from "@/lib/youtube";
 
 export const metadata: Metadata = {
   title: "Explore",
+  alternates: { canonical: "/explore" },
 };
 
 export default async function Explore() {

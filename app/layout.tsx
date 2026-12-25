@@ -56,6 +56,18 @@ export const metadata: Metadata = {
   },
 };
 
+// Tells search engines who the site is about and which profiles are Baani's.
+const person = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: site.name,
+  alternateName: "Baani",
+  jobTitle: "Fashion blogger, stylist and YouTuber",
+  url: "https://baanipreet.com",
+  image: "https://baanipreet.com/photos/baani-yellow.webp",
+  sameAs: ["https://www.instagram.com/baanipreetkaur/", site.socials.youtube],
+};
+
 export const viewport: Viewport = {
   themeColor: "#faf4ea",
   width: "device-width",
@@ -74,6 +86,10 @@ export default async function RootLayout({
       className={`${display.variable} ${sans.variable} ${script.variable}`}
     >
       <body className="grain antialiased">
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(person) }}
+        />
         <StatsProvider initial={stats}>{children}</StatsProvider>
       </body>
     </html>
